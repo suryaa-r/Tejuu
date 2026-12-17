@@ -441,44 +441,49 @@ function startPetals() {
 }
 
 // ===== POP-UPS =====
+let popupVisible = false;
+let popupScheduled = false;
+
 function schedulePopups() {
+  if (popupScheduled) return;
+  popupScheduled = true;
   let idx = 0;
   function showNext() {
+    // Never show on opening screen
+    if (currentSection === 'opening') {
+      popupTimer = setTimeout(showNext, 5000);
+      return;
+    }
+    // Don't stack — wait until current one is gone
+    if (popupVisible) {
+      popupTimer = setTimeout(showNext, 3000);
+      return;
+    }
     if (idx >= popups.length) idx = 0;
     showPopup(popups[idx++]);
-    const delay = 18000 + Math.random() * 15000;
+    const delay = 20000 + Math.random() * 15000;
     popupTimer = setTimeout(showNext, delay);
   }
-  setTimeout(showNext, 12000);
+  // First popup only after she has navigated past opening (min 15s)
+  popupTimer = setTimeout(showNext, 15000);
 }
 
 function showPopup(msg) {
+  if (popupVisible) return; // prevent simultaneous popups
+  popupVisible = true;
   const popup = document.getElementById('popup');
   document.getElementById('popupText').textContent = msg;
   popup.classList.add('show');
-  // Clear any existing auto-dismiss before setting a new one
   clearTimeout(popupDismissTimer);
-  popupDismissTimer = setTimeout(closePopup, 5000);
+  popupDismissTimer = setTimeout(closePopup, 3500);
 }
 
 function closePopup() {
   clearTimeout(popupDismissTimer);
-  document.getElementById('popup').classList.remove('show');
-}
-
-// ===== MUSIC =====
-function toggleMusic() {
-  const audio = document.getElementById('bgMusic');
-  const btn = document.getElementById('musicBtn');
-  if (musicPlaying) {
-    audio.pause();
-    btn.textContent = '🎵';
-    musicPlaying = false;
-  } else {
-    audio.play().catch(() => {});
-    btn.textContent = '⏸️';
-    musicPlaying = true;
-  }
+  const popup = document.getElementById('popup');
+  popup.classList.remove('show');
+  // Mark as hidden only after transition completes (450ms)
+  setTimeout(() => { popupVisible = false; }, 450);
 }
 
 // ===== REPLAY =====

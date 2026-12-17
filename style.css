@@ -19,7 +19,6 @@ body {
   font-family: 'Poppins', sans-serif;
   background: var(--cream);
   overflow-x: hidden;
-  overflow-y: hidden;
   cursor: default;
 }
 
@@ -203,7 +202,7 @@ body {
               opacity 0.45s ease,
               visibility 0s linear 0.45s;
   font-family: 'Dancing Script', cursive; font-size: 1.1rem; color: var(--burgundy);
-  will-change: bottom;
+  will-change: bottom, opacity;
 }
 .popup-toast.show {
   bottom: 90px;
