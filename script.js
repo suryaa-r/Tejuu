@@ -2,14 +2,14 @@
 
 // ===== DATA =====
 const photos = [
-  { src: "photos/1.jpeg", caption: "Indha moment nyabagam irukka? 🥹" },
-  { src: "photos/2.png", caption: "Nee romba cute-ah irukka, seriously! 💗" },
-  { src: "photos/3.jpeg", caption: "Idha paatha smile varudhu! 😊" },
-  { src: "photos/4.png",  caption: "One of my absolute favourites. ✨" },
-  { src: "photos/5.jpeg", caption: "Azhaguuu! 🥹" },
-  { src: "photos/6.jpeg", caption: "Un smile-ku oru alag-e irukku! 💫" },
-  { src: "photos/7.jpeg", caption: "Semma cute moment, not gonna lie! 😂" },
-  { src: "photos/8.jpeg", caption: "This one just makes me smile. 💗" },
+  { src: "photos/1.jpeg?v=2", caption: "Indha moment nyabagam irukka? 🥹" },
+  { src: "photos/2.png?v=2",  caption: "Nee romba cute-ah irukka, seriously! 💗" },
+  { src: "photos/3.jpeg?v=2", caption: "Idha paatha smile varudhu! 😊" },
+  { src: "photos/4.png?v=2",  caption: "One of my absolute favourites. ✨" },
+  { src: "photos/5.jpeg?v=2", caption: "Azhaguuu! 🥹" },
+  { src: "photos/6.jpeg?v=2", caption: "Un smile-ku oru alag-e irukku! 💫" },
+  { src: "photos/7.jpeg?v=2", caption: "Semma cute moment, not gonna lie! 😂" },
+  { src: "photos/8.jpeg?v=2", caption: "This one just makes me smile. 💗" },
 ];
 
 const reasons = [
