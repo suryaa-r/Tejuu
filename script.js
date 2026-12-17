@@ -107,76 +107,41 @@ let quizAnswered = [false, false, false];
 let popupTimer = null;
 let popupDismissTimer = null;
 let musicPlaying = false;
-let ytPlayer = null;
-let ytReady = false;
-let ytStartPending = false;
-const YT_VIDEO_ID = 'sZ_lHOlFBsQ'; // Munbe Vaa - Sillunu Oru Kaadhal (Sony Music India official)
-const MUSIC_VOLUME = 12; // 10-15% volume
-
-// Called automatically by YouTube IFrame API when script loads
-function onYouTubeIframeAPIReady() {
-  ytPlayer = new YT.Player('ytPlayer', {
-    height: '1',
-    width: '1',
-    videoId: YT_VIDEO_ID,
-    playerVars: {
-      autoplay: 0,
-      controls: 0,
-      loop: 1,
-      playlist: YT_VIDEO_ID,
-      rel: 0,
-      modestbranding: 1,
-      playsinline: 1,
-    },
-    events: {
-      onReady: (e) => {
-        ytReady = true;
-        e.target.setVolume(MUSIC_VOLUME);
-        if (ytStartPending) startMusic();
-      },
-      onStateChange: (e) => {
-        // Keep play button icon in sync
-        const isPlaying = e.data === YT.PlayerState.PLAYING;
-        musicPlaying = isPlaying;
-        document.getElementById('musicPlayBtn').textContent = isPlaying ? '⏸' : '▶';
-      }
-    }
-  });
-}
+let musicMuted = false;
+const MUSIC_VOLUME = 0.12; // 12%
 
 function startMusic() {
-  if (!ytReady) { ytStartPending = true; return; }
-  ytPlayer.setVolume(MUSIC_VOLUME);
-  ytPlayer.playVideo();
+  const audio = document.getElementById('bgMusic');
+  audio.volume = MUSIC_VOLUME;
+  audio.play().catch(() => {});
   musicPlaying = true;
   document.getElementById('musicPlayBtn').textContent = '⏸';
   document.getElementById('musicPlayer').classList.add('visible');
 }
 
 function toggleMusic() {
-  if (!ytReady) return;
+  const audio = document.getElementById('bgMusic');
   if (musicPlaying) {
-    ytPlayer.pauseVideo();
+    audio.pause();
     musicPlaying = false;
     document.getElementById('musicPlayBtn').textContent = '▶';
   } else {
-    ytPlayer.playVideo();
+    audio.play().catch(() => {});
     musicPlaying = true;
     document.getElementById('musicPlayBtn').textContent = '⏸';
   }
 }
 
 function toggleMute() {
-  if (!ytReady) return;
+  const audio = document.getElementById('bgMusic');
   const btn = document.getElementById('musicMuteBtn');
-  if (ytPlayer.isMuted()) {
-    ytPlayer.unMute();
-    btn.textContent = '🔊';
-  } else {
-    ytPlayer.mute();
-    btn.textContent = '🔇';
-  }
+  musicMuted = !musicMuted;
+  audio.muted = musicMuted;
+  btn.textContent = musicMuted ? '🔇' : '🔊';
 }
+
+// YouTube API stub — not used with local audio, defined to avoid errors
+function onYouTubeIframeAPIReady() {}
 
 // ===== LOADER =====
 window.addEventListener('load', () => {
@@ -518,7 +483,6 @@ function toggleMusic() {
 
 // ===== REPLAY =====
 function replaySurprise() {
-  if (ytReady) ytPlayer.stopVideo();
   location.reload();
 }
 

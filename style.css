@@ -131,11 +131,6 @@ body {
 .dot.active { background: var(--burgundy); transform: scale(1.4); }
 
 /* ===== MUSIC PLAYER ===== */
-#ytPlayerWrap {
-  position: fixed; left: -9999px; top: -9999px;
-  width: 1px; height: 1px; overflow: hidden;
-  pointer-events: none; z-index: -1;
-}
 #musicPlayer {
   position: fixed; bottom: 20px; left: 50%;
   transform: translateX(-50%);
