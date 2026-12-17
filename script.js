@@ -176,7 +176,9 @@ function goTo(id) {
   currentSection = id;
   updateDots();
   updateProgress();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  // Scroll the section element to top (works on both desktop and mobile)
+  next.scrollTop = 0;
+  window.scrollTo(0, 0);
 
   if (id === 'memories') buildGallery();
   if (id === 'reasons') buildReasons();
