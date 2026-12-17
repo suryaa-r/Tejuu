@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oru Chinna Ulagam... Just For My LOVE, TEJUU. ♡</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- LOADING SCREEN -->
+<div id="loader">
+  <div class="loader-content">
+    <div class="loader-heart">💗</div>
+    <p class="loader-text">Preparing something special for Tejuu...</p>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+  </div>
+</div>
+
+<!-- FLOATING HEARTS CONTAINER -->
+<div id="floatingHearts"></div>
+
+<!-- PROGRESS INDICATOR -->
+<div id="progressBar"></div>
+
+<!-- ===== SECTION 1: OPENING SCREEN ===== -->
+<section id="opening" class="section active-section">
+  <div class="opening-bg"></div>
+  <div class="opening-content">
+    <div class="sparkle-ring">
+      <span class="sparkle">✦</span><span class="sparkle">✦</span><span class="sparkle">✦</span>
+      <span class="sparkle">✦</span><span class="sparkle">✦</span><span class="sparkle">✦</span>
+    </div>
+    <h1 class="opening-title">Hey Tejuu! 💗</h1>
+    <p class="opening-sub">Enna, surprise venuma? 😊<br>Someone made a little world just for you!</p>
+    <div class="envelope-wrap" id="envelopeWrap">
+      <div class="envelope" id="envelope">
+        <div class="envelope-flap"></div>
+        <div class="envelope-body">
+          <div class="envelope-heart">💌</div>
+        </div>
+      </div>
+    </div>
+    <button class="btn-glow" id="openBtn">OPEN YOUR SURPRISE 💌</button>
+    <div class="opening-sparkles">
+      <span>✨</span><span>🌸</span><span>✨</span><span>💫</span><span>✨</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 2: ORU CHINNA ULAGAM ===== -->
+<section id="ulagam" class="section">
+  <div class="ulagam-bg"></div>
+  <div class="section-content glass-card">
+    <div class="aiyoo-msg" id="aiyooMsg">Aiyooo! Finally you opened it! 😂❤️</div>
+    <h2 class="section-title cursive">Oru Chinna Ulagam Just For Tejuu ♡</h2>
+    <p class="tanglish-tag">Intha chinna world-la everything is about you!</p>
+    <p class="section-para">This isn't just a website. It's a tiny collection of moments, smiles, random thoughts and little reasons why you're genuinely so special to me.</p>
+    <div class="cute-char">
+      <div class="char-heart">🌸</div>
+      <div class="char-bounce">💗</div>
+      <div class="char-heart">🌸</div>
+    </div>
+    <button class="btn-glow" onclick="goTo('memories')">Let's Explore, Tejuu! ✨</button>
+  </div>
+</section>
+
+<!-- ===== SECTION 3: PHOTO MEMORIES ===== -->
+<section id="memories" class="section">
+  <div class="memories-bg"></div>
+  <div class="section-content">
+    <h2 class="section-title cursive">Chinna Chinna Memories 📸</h2>
+    <p class="section-sub">Every picture tells a story... and some people make every story worth telling.</p>
+    <div class="polaroid-grid" id="polaroidGrid">
+      <!-- Photos injected by JS -->
+    </div>
+    <div id="lightbox" class="lightbox">
+      <span class="lightbox-close" onclick="closeLightbox()">✕</span>
+      <img id="lightboxImg" src="" alt="memory" />
+      <p id="lightboxCaption"></p>
+    </div>
+    <button class="btn-glow" onclick="goTo('reasons')">Seri, Next Surprise-ku Polama! ✨</button>
+  </div>
+</section>
+
+<!-- ===== SECTION 4: 15 REASONS ===== -->
+<section id="reasons" class="section">
+  <div class="reasons-bg"></div>
+  <div class="section-content">
+    <h2 class="section-title cursive">15 Reasons Why I Like You! 💗</h2>
+    <p class="tanglish-tag">Hey Tejuu, idhellam unakku theriyuma? Paaru! 😂</p>
+    <div class="reasons-grid" id="reasonsGrid"></div>
+    <button class="btn-glow" onclick="goTo('letter')">Okay Okay, Keep Going! 💌</button>
+  </div>
+</section>
+
+<!-- ===== SECTION 5: LETTER ===== -->
+<section id="letter" class="section">
+  <div class="letter-bg"></div>
+  <div class="section-content">
+    <h2 class="section-title cursive">Hey Tejuu, Konjam Inga Vaa... 💌</h2>
+    <div class="letter-paper glass-card">
+      <div id="letterText" class="letter-body cursive-text"></div>
+    </div>
+    <button class="btn-glow" id="letterBtn" onclick="goTo('game')" style="display:none">Seri, Next-ku Polama! 😂 →</button>
+  </div>
+</section>
+
+<!-- ===== SECTION 6: GAME ===== -->
+<section id="game" class="section">
+  <div class="game-bg"></div>
+  <div class="section-content">
+    <h2 class="section-title cursive">Let's See How Well You Know Me! 😂</h2>
+    <p class="tanglish-tag">Konjam think pannuuu before you answer! 😂</p>
+    <div id="quizContainer"></div>
+    <div id="quizResult" class="quiz-result" style="display:none"></div>
+    <button class="btn-glow" id="nextFromGame" onclick="goTo('final')" style="display:none">Almost There, Tejuu! One Last Thing! 🌸</button>
+  </div>
+</section>
+
+<!-- ===== SECTION 7: FINAL SURPRISE ===== -->
+<section id="final" class="section">
+  <div class="final-bg"></div>
+  <div id="petalContainer"></div>
+  <div class="section-content final-content">
+    <div id="finalPre">
+      <h2 class="section-title cursive white-text">Hey Tejuu... Wait, one last thing! 🌸</h2>
+      <button class="btn-glow btn-final" id="finalBtn">CLICK FOR ONE LAST SURPRISE ❤️</button>
+    </div>
+    <div id="finalReveal" style="display:none">
+      <div class="heart-explosion" id="heartExplosion"></div>
+      <h1 class="final-heading">YOU MAKE MY DAYS A LITTLE MORE BEAUTIFUL. ❤️</h1>
+      <div class="final-letter glass-card">
+        <p class="cursive-text">Hey Tejuu,</p>
+        <p>I don't know what tomorrow brings, but I'm genuinely glad I got to know someone like you.</p>
+        <p>I hope you keep smiling, laughing and just being the wonderful person you already are.</p>
+        <p>And if there's one thing I want you to take away from this little website...</p>
+        <p><strong>You're special. Way more than you probably realise.</strong></p>
+        <p class="tanglish-inline">Seri seri, enough emotional dialogue from my side! 😂</p>
+        <p class="tanglish-inline">Ippo poi konjam smile pannu, please!</p>
+        <p>Because this entire little world was made just for <strong>YOU. ❤️</strong></p>
+      </div>
+      <div class="final-closing">
+        <div class="glow-heart">💗</div>
+        <h2 class="cursive white-text">Oru Chinna Ulagam...<br>Just For Tejuu. ♡</h2>
+      </div>
+      <div class="final-actions">
+        <button class="btn-glow" onclick="goTo('question')">One Last Thing, Tejuu... 🥹</button>
+        <button class="btn-glow" onclick="shareSite()">🔗 Share This</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 8: ONE LAST QUESTION ===== -->
+<section id="question" class="section">
+  <div class="question-bg"></div>
+  <div id="confettiContainer"></div>
+  <div class="section-content question-content">
+
+    <!-- QUESTION STATE -->
+    <div id="questionState">
+      <div class="q-sparkles">✨ 🥹 ✨</div>
+      <h2 class="q-pretitle">Hey Tejuu... One more last question!</h2>
+      <h1 class="q-main">Do you love me? ❤️</h1>
+      <div class="q-buttons-wrap" id="qButtonsWrap">
+        <div class="q-yes-wrap">
+          <button class="q-btn q-yes" id="yesBtn" onclick="handleYes()">YES ❤️</button>
+        </div>
+        <button class="q-btn q-no" id="noBtn">NO 🙈</button>
+      </div>
+      <p class="no-taunt" id="noTaunt"></p>
+    </div>
+
+    <!-- YES CELEBRATION STATE -->
+    <div id="yesCelebration" style="display:none">
+      <div class="yes-explosion" id="yesExplosion"></div>
+      <h1 class="yes-heading">AYYYYY! I KNEW ITTT! 🥹❤️</h1>
+      <p class="yes-sub">Enakku theriyum, Tejuu! You just made my day!<br>Ippo oru periya smile kudu! 😂❤️</p>
+      <p class="yes-final">You're even more special to me now. ❤️</p>
+      <button class="btn-glow" onclick="replaySurprise()">🔁 Replay From The Start</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="siteFooter">
+  <p class="cursive">Konjam love, konjam fun, full-ah unakkaga. ♡</p>
+</footer>
+
+<!-- MUSIC PLAYER -->
+<div id="musicPlayer">
+  <button id="musicBtn" onclick="toggleMusic()" title="Play/Pause Music">🎵</button>
+</div>
+
+<!-- POP-UP -->
+<div id="popup" class="popup-toast">
+  <span id="popupText"></span>
+  <button type="button" id="popupCloseBtn" aria-label="Close">✕</button>
+</div>
+
+<!-- NAV DOTS -->
+<div id="navDots">
+  <span class="dot active" onclick="goTo('opening')" title="Welcome"></span>
+  <span class="dot" onclick="goTo('ulagam')" title="Ulagam"></span>
+  <span class="dot" onclick="goTo('memories')" title="Memories"></span>
+  <span class="dot" onclick="goTo('reasons')" title="Reasons"></span>
+  <span class="dot" onclick="goTo('letter')" title="Letter"></span>
+  <span class="dot" onclick="goTo('game')" title="Game"></span>
+  <span class="dot" onclick="goTo('final')" title="Final"></span>
+  <span class="dot" onclick="goTo('question')" title="Question"></span>
+</div>
+
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg" />
+</audio>
+
+<script src="script.js"></script>
+</body>
+</html>

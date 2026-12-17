@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+  <rect width="160" height="160" fill="#fce4ec"/>
+  <text x="80" y="70" text-anchor="middle" font-size="40">📸</text>
+  <text x="80" y="105" text-anchor="middle" font-family="Georgia" font-size="11" fill="#c2185b">Add your photo</text>
+  <text x="80" y="122" text-anchor="middle" font-family="Georgia" font-size="10" fill="#e91e63">to photos/ folder</text>
+</svg>
