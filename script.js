@@ -3,7 +3,7 @@
 // ===== DATA =====
 const photos = [
   { src: "photos/1.jpeg", caption: "Indha moment nyabagam irukka? 🥹" },
-  { src: "photos/2.jpeg", caption: "Nee romba cute-ah irukka, seriously! 💗" },
+  { src: "photos/2.png", caption: "Nee romba cute-ah irukka, seriously! 💗" },
   { src: "photos/3.jpeg", caption: "Idha paatha smile varudhu! 😊" },
   { src: "photos/4.png",  caption: "One of my absolute favourites. ✨" },
   { src: "photos/5.jpeg", caption: "Azhaguuu! 🥹" },
