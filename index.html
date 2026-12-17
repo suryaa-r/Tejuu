@@ -192,8 +192,21 @@
 
 <!-- MUSIC PLAYER -->
 <div id="musicPlayer">
-  <button id="musicBtn" onclick="toggleMusic()" title="Play/Pause Music">🎵</button>
+  <div class="music-info">
+    <span class="music-note">🎵</span>
+    <div class="music-text">
+      <span class="music-song">Munbe Vaa</span>
+      <span class="music-film">Sillunu Oru Kaadhal</span>
+    </div>
+  </div>
+  <div class="music-controls">
+    <button type="button" id="musicPlayBtn" title="Play / Pause" aria-label="Play or pause">▶</button>
+    <button type="button" id="musicMuteBtn" title="Mute / Unmute" aria-label="Mute or unmute">🔊</button>
+  </div>
 </div>
+
+<!-- YOUTUBE PLAYER (hidden, licensed embed) -->
+<div id="ytPlayerWrap"><div id="ytPlayer"></div></div>
 
 <!-- POP-UP -->
 <div id="popup" class="popup-toast">
@@ -213,9 +226,12 @@
   <span class="dot" onclick="goTo('question')" title="Question"></span>
 </div>
 
-<audio id="bgMusic" loop>
+<audio id="bgMusic" loop style="display:none">
   <source src="music.mp3" type="audio/mpeg" />
 </audio>
+
+<!-- YouTube IFrame API -->
+<script src="https://www.youtube.com/iframe_api"></script>
 
 <script src="script.js"></script>
 </body>

@@ -107,6 +107,76 @@ let quizAnswered = [false, false, false];
 let popupTimer = null;
 let popupDismissTimer = null;
 let musicPlaying = false;
+let ytPlayer = null;
+let ytReady = false;
+let ytStartPending = false;
+const YT_VIDEO_ID = 'sZ_lHOlFBsQ'; // Munbe Vaa - Sillunu Oru Kaadhal (Sony Music India official)
+const MUSIC_VOLUME = 12; // 10-15% volume
+
+// Called automatically by YouTube IFrame API when script loads
+function onYouTubeIframeAPIReady() {
+  ytPlayer = new YT.Player('ytPlayer', {
+    height: '1',
+    width: '1',
+    videoId: YT_VIDEO_ID,
+    playerVars: {
+      autoplay: 0,
+      controls: 0,
+      loop: 1,
+      playlist: YT_VIDEO_ID,
+      rel: 0,
+      modestbranding: 1,
+      playsinline: 1,
+    },
+    events: {
+      onReady: (e) => {
+        ytReady = true;
+        e.target.setVolume(MUSIC_VOLUME);
+        if (ytStartPending) startMusic();
+      },
+      onStateChange: (e) => {
+        // Keep play button icon in sync
+        const isPlaying = e.data === YT.PlayerState.PLAYING;
+        musicPlaying = isPlaying;
+        document.getElementById('musicPlayBtn').textContent = isPlaying ? '⏸' : '▶';
+      }
+    }
+  });
+}
+
+function startMusic() {
+  if (!ytReady) { ytStartPending = true; return; }
+  ytPlayer.setVolume(MUSIC_VOLUME);
+  ytPlayer.playVideo();
+  musicPlaying = true;
+  document.getElementById('musicPlayBtn').textContent = '⏸';
+  document.getElementById('musicPlayer').classList.add('visible');
+}
+
+function toggleMusic() {
+  if (!ytReady) return;
+  if (musicPlaying) {
+    ytPlayer.pauseVideo();
+    musicPlaying = false;
+    document.getElementById('musicPlayBtn').textContent = '▶';
+  } else {
+    ytPlayer.playVideo();
+    musicPlaying = true;
+    document.getElementById('musicPlayBtn').textContent = '⏸';
+  }
+}
+
+function toggleMute() {
+  if (!ytReady) return;
+  const btn = document.getElementById('musicMuteBtn');
+  if (ytPlayer.isMuted()) {
+    ytPlayer.unMute();
+    btn.textContent = '🔊';
+  } else {
+    ytPlayer.mute();
+    btn.textContent = '🔇';
+  }
+}
 
 // ===== LOADER =====
 window.addEventListener('load', () => {
@@ -121,6 +191,9 @@ window.addEventListener('load', () => {
       e.preventDefault();
       closePopup();
     }, { passive: false });
+    // Music player controls
+    document.getElementById('musicPlayBtn').addEventListener('click', toggleMusic);
+    document.getElementById('musicMuteBtn').addEventListener('click', toggleMute);
   }, 2800);
 });
 
@@ -166,6 +239,7 @@ document.getElementById('openBtn').addEventListener('click', () => {
   const env = document.getElementById('envelope');
   env.classList.add('open');
   burstHearts(document.getElementById('envelopeWrap'), 12);
+  startMusic(); // begin Munbe Vaa on first user interaction
   setTimeout(() => goTo('ulagam'), 900);
 });
 
@@ -444,6 +518,7 @@ function toggleMusic() {
 
 // ===== REPLAY =====
 function replaySurprise() {
+  if (ytReady) ytPlayer.stopVideo();
   location.reload();
 }
 
